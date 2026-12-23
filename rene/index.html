@@ -46,8 +46,15 @@
   #carta .firma{font-family:'Great Vibes',cursive;font-size:32px;text-align:right;margin-top:18px}
   .hidden{display:none}
   .final{text-align:center;margin-top:26px;font-style:italic;font-size:21px;line-height:1.3}
+  #final{padding-top:18px}
+  #final > *{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+  #final > *.visible{opacity:1;transform:translateY(0)}
+  #final > :nth-child(2){transition-delay:.12s}
+  #final > :nth-child(3){transition-delay:.24s}
+  #final > :nth-child(4){transition-delay:.36s}
   #final img{display:block;width:100%;max-width:280px;height:180px;object-fit:cover;margin:16px auto;border-radius:4px}
   button{background:#6B0F0F;color:white;border:none;padding:12px 22px;border-radius:30px;font-family:inherit;font-size:16px;margin-top:16px;cursor:pointer}
+  @media (prefers-reduced-motion:reduce){#final > *{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -147,7 +154,22 @@ function abrirCarta(){
     env.classList.add('salir');
     carta.classList.remove('hidden');
     setTimeout(()=>{ carta.classList.add('mostrar'); }, 50);
-    document.getElementById('final').classList.remove('hidden');
+    const final = document.getElementById('final');
+    final.classList.remove('hidden');
+    const elementosFinales = final.querySelectorAll(':scope > *');
+    if (!('IntersectionObserver' in window)) {
+      elementosFinales.forEach(elemento => elemento.classList.add('visible'));
+      return;
+    }
+    const observador = new IntersectionObserver((entradas, observer)=>{
+      entradas.forEach(entrada=>{
+        if (entrada.isIntersecting) {
+          entrada.target.classList.add('visible');
+          observer.unobserve(entrada.target);
+        }
+      });
+    }, {threshold:0.15});
+    elementosFinales.forEach(elemento => observador.observe(elemento));
   }, 600);
   setTimeout(()=>{
     document.getElementById('sobreWrap').style.display = 'none';
@@ -168,7 +190,9 @@ function reiniciar(){
   const carta = document.getElementById('carta');
   carta.classList.add('hidden');
   carta.classList.remove('mostrar');
-  document.getElementById('final').classList.add('hidden');
+  const final = document.getElementById('final');
+  final.classList.add('hidden');
+  final.querySelectorAll(':scope > *').forEach(elemento => elemento.classList.remove('visible'));
   document.getElementById('main').style.display = 'none';
   document.getElementById('loader').style.display = 'flex';
   window.scrollTo({top: 0, behavior:'smooth'});
