@@ -8,10 +8,10 @@
   @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Caveat:wght@500;600&display=swap');
   *{margin:0;padding:0;box-sizing:border-box}
   body{background:#EDE6DA;font-family:'Cormorant Garamond',serif;color:#4A2C1A;overflow-x:hidden}
-  #loader{position:fixed;inset:0;background:#EDE6DA;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;cursor:pointer}
+  #loader{position:fixed;inset:0;background:#EDE6DA;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
   #loader h1{font-family:'Great Vibes',cursive;font-size:52px;font-weight:400}
   #loader p{font-style:italic;font-size:20px;margin-top:2px}
-  #loader .heart{font-size:28px;margin-top:8px}
+  #loader .heart{font-size:28px;margin-top:8px;padding:0;border:0;border-radius:0;background:transparent;color:inherit;line-height:1;cursor:pointer}
   .bar{width:230px;height:16px;background:#E8DDC8;border-radius:20px;margin-top:28px;overflow:hidden;border:1px solid #D9C9A8}
   .fill{height:100%;width:0%;background:#B87A2A;border-radius:20px;transition:width .25s ease}
   #pct{font-size:13px;margin-top:6px;opacity:.7}
@@ -52,10 +52,10 @@
 </head>
 <body>
 
-<div id="loader" onclick="llenar()">
+<div id="loader">
   <h1>Rene</h1>
   <p>Sigue, que esto se calienta</p>
-  <div class="heart">🤎</div>
+  <button class="heart" type="button" aria-label="Avanzar barra de carga" onclick="llenar()">🤎</button>
   <div class="bar"><div class="fill" id="fill"></div></div>
   <div id="pct">0%</div>
 </div>
@@ -120,7 +120,7 @@ function iniciarCarrusel(){
   clearInterval(intervaloCarrusel);
   intervaloCarrusel = setInterval(()=>{
     mostrarFoto((indiceFoto + 1) % fotosCarrusel.length);
-  }, 3000);
+  }, 2000);
 }
 
 function llenar(){
